@@ -1,0 +1,808 @@
+/* --- ORIGINAL CSS (Preserved) --- */
+body {
+  margin: 0;
+  font-family: monospace;
+  background: #e8f2f6;
+  color: #2a2d32;
+  overflow-x: hidden; /* Prevent horizontal scroll on body */
+}
+
+.navbar {
+  display: flex;
+  letter-spacing: 4px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  background: #e8f2f6;
+}
+
+.logo {
+  font-family: "Inter", sans-serif;
+  font-size: 50px;
+  font-weight: 900;
+}
+
+#logo {
+  width: 45px;
+  height: 45px;
+}
+
+/* Style for the logo link to look like plain text */
+.logo a {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 40px;
+  padding: 0;
+  margin: 0;
+}
+
+nav ul li a {
+  text-decoration: none;
+  font-size: x-large;
+  color: #2a2d32;
+  position: relative; /* Required for absolute positioning of the underline */
+  display: inline-block; /* Ensures transform works smoothly */
+  transition: transform 0.3s ease-in-out; /* Smooth text growth */
+}
+
+/* The underline element */
+nav ul li a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -5px; /* Distance from the text */
+  left: 0;
+  background-color: #2a2d32;
+  transition: width 0.3s ease-in-out; /* Smooth transition */
+}
+
+/* Expand width and Grow Text on hover */
+nav ul li a:hover {
+  transform: scale(1.1);
+}
+
+/* Shrink effect when pressed */
+nav ul li a:active {
+  transform: scale(0.95);
+}
+
+nav ul li a:hover::after {
+  width: 100%;
+}
+
+nav ul li a.active::after {
+  width: 100%;
+}
+
+/* New styles for Nav Icons */
+.nav-icons {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.nav-icon {
+  width: 24px;
+  height: 24px;
+  color: #2a2d32;
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+#cart {
+  padding-right: 10px;
+}
+
+.nav-icon:hover {
+  opacity: 0.7;
+  transform: scale(1.1);
+}
+
+/* Shrink effect for Nav Icons */
+.nav-icon:active {
+  transform: scale(0.95);
+}
+
+/* Added responsive nav for smaller screens */
+@media (max-width: 900px) {
+  .navbar {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+  }
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+  .nav-icons {
+    margin-top: 10px;
+  }
+}
+
+.hero {
+  /* padding: 40px 130px; */
+  padding-top: 40px;
+  padding-left: 150px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.hero-text h1 {
+  font-size: 60px;
+  font-weight: 800;
+  width: 500px;
+  max-width: 100%;
+}
+
+.hero-text p {
+  margin-top: 10px;
+  font-size: 18px;
+  opacity: 0.8;
+}
+
+.buttons {
+  margin-top: 25px;
+  display: flex;
+  gap: 20px; /* Increased gap slightly for better spacing */
+  align-items: center; /* Ensures text button aligns with solid button */
+}
+
+.btn-primary {
+  padding: 7.85px 22px;
+  background: #2a2d32;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  cursor: pointer;
+  /* Updated transition to include transform for the shrink effect */
+  transition: opacity 0.2s, transform 0.1s;
+  font-family: monospace; /* Ensure font matches */
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  padding: 7px 20px;
+  font-size: 19px;
+}
+
+/* Shrink effect when pressed */
+.btn-primary:active {
+  transform: scale(0.95);
+}
+
+/* Updated EXPLORE button to match Nav Links */
+.btn-outline {
+  background: transparent;
+  border: none;
+  padding: 0; /* Remove padding to match text-link style */
+  color: #2a2d32;
+  font-size: x-large;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: monospace;
+  position: relative;
+  display: inline-block;
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Underline animation for EXPLORE button (Moved to ::before) */
+.btn-outline::before {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background-color: #2a2d32;
+  transition: width 0.3s ease-in-out;
+}
+
+/* Arrow Animation for EXPLORE button (New ::after) */
+.btn-outline::after {
+  content: "\27F6"; /* Long arrow unicode */
+  position: absolute;
+  top: 45%; /* Adjusted up from 50% to visually center with text */
+  right: -30px; /* Position to the right of text */
+  transform: translateY(-50%) translateX(-10px); /* Start slightly left */
+  opacity: 0; /* Hidden by default */
+  transition: all 0.3s ease-in-out;
+  color: #2a2d32;
+  font-size: 20px;
+  pointer-events: none; /* Ensure it doesn't block clicks */
+}
+
+/* Hover effects for EXPLORE button */
+.btn-outline:hover {
+  background: transparent;
+  transform: scale(1.1);
+}
+
+/* Shrink effect when pressed (Overrides hover scale temporarily) */
+.btn-outline:active {
+  transform: scale(0.95) !important;
+}
+
+.btn-outline:hover::before {
+  width: 100%;
+}
+
+.btn-outline:hover::after {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0); /* Slide into place */
+}
+
+.hero-img img {
+  width: 900px;
+  max-width: 100%;
+  border-top-left-radius: 20px;
+  border-bottom-left-radius: 20px;
+  box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive Hero */
+@media (max-width: 1024px) {
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 40px;
+    padding: 40px 20px;
+  }
+  .hero-text h1 {
+    width: 100%;
+    font-size: 36px;
+  }
+  .buttons {
+    justify-content: center;
+  }
+}
+
+.quote {
+  text-align: center;
+  padding: 80px 50px;
+}
+
+.quote h2 {
+  font-size: 32px;
+  font-weight: 800;
+  width: 70%;
+  margin: auto;
+  line-height: 1.4;
+}
+
+.profile {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #ddd; /* Fallback */
+}
+
+.profile-info h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.profile-info p {
+  margin: 0;
+  opacity: 0.7;
+}
+
+/* --- NEW SECTIONS CSS --- */
+
+/* Common Section Styles */
+.section-container {
+  padding: 60px 50px;
+}
+
+.section-title {
+  font-size: 42px;
+  font-weight: 800;
+  margin-bottom: 40px;
+  color: #2a2d32;
+}
+
+@media (max-width: 768px) {
+  .section-container {
+    padding: 40px 20px;
+  }
+  .section-title {
+    font-size: 32px;
+  }
+}
+
+/* Services Section */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.service-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  background-size: cover;
+  background-position: center;
+}
+
+/* CSS Patterns to mimic the screenshots */
+.pattern-1 {
+  background: radial-gradient(
+      circle,
+      transparent 20%,
+      #e8f2f6 20%,
+      #e8f2f6 80%,
+      transparent 80%,
+      transparent
+    ),
+    radial-gradient(
+        circle,
+        transparent 20%,
+        #e8f2f6 20%,
+        #e8f2f6 80%,
+        transparent 80%,
+        transparent
+      )
+      25px 25px,
+    linear-gradient(#95c6b6 2px, transparent 2px) 0 -1px,
+    linear-gradient(90deg, #95c6b6 2px, #e8f2f6 2px) -1px 0;
+  background-size: 50px 50px, 50px 50px, 25px 25px, 25px 25px;
+  background-color: #95c6b6; /* Greenish Noise look */
+  filter: contrast(1.2) brightness(1.1);
+}
+
+.pattern-2 {
+  background-color: #ffe5e5;
+  background-image: radial-gradient(#ff2a00 20%, transparent 20%),
+    radial-gradient(#ff2a00 20%, transparent 20%);
+  background-size: 60px 60px;
+  background-position: 0 0, 30px 30px;
+  filter: blur(4px) contrast(2); /* Red blurry dots */
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.pattern-3 {
+  /* Similar to pattern 1 */
+  background: #95c6b6;
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.3) 0,
+    rgba(255, 255, 255, 0.3) 2px,
+    transparent 2px,
+    transparent 8px
+  );
+}
+
+.pattern-4 {
+  background: #ff7f2a;
+  background-image: radial-gradient(
+      circle at 100% 150%,
+      #e8f2f6 24%,
+      white 25%,
+      white 28%,
+      #e8f2f6 29%,
+      #e8f2f6 36%,
+      white 36%,
+      white 40%,
+      transparent 40%,
+      transparent
+    ),
+    radial-gradient(
+      circle at 0 150%,
+      #e8f2f6 24%,
+      white 25%,
+      white 28%,
+      #e8f2f6 29%,
+      #e8f2f6 36%,
+      white 36%,
+      white 40%,
+      transparent 40%,
+      transparent
+    ),
+    radial-gradient(
+      circle at 50% 100%,
+      white 10%,
+      #e8f2f6 11%,
+      #e8f2f6 23%,
+      white 24%,
+      white 30%,
+      #e8f2f6 31%,
+      #e8f2f6 43%,
+      white 44%,
+      white 50%,
+      transparent 50%,
+      transparent
+    ),
+    radial-gradient(
+      circle at 100% 50%,
+      white 5%,
+      #e8f2f6 6%,
+      #e8f2f6 15%,
+      white 16%,
+      white 20%,
+      #e8f2f6 21%,
+      #e8f2f6 30%,
+      white 31%,
+      white 35%,
+      transparent 35%,
+      transparent
+    ),
+    radial-gradient(
+      circle at 0 50%,
+      white 5%,
+      #e8f2f6 6%,
+      #e8f2f6 15%,
+      white 16%,
+      white 20%,
+      #e8f2f6 21%,
+      #e8f2f6 30%,
+      white 31%,
+      white 35%,
+      transparent 35%,
+      transparent
+    );
+  background-size: 50px 50px;
+}
+
+.service-info h3 {
+  margin: 0 0 5px 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.service-info p {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.6;
+  line-height: 1.5;
+}
+
+@media (max-width: 1024px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Plans Section */
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.plan-card {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.plan-header h3 {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0 0 5px 0;
+}
+
+.plan-header p {
+  margin: 0;
+  color: #888;
+  font-size: 14px;
+}
+
+.plan-price {
+  margin: 20px 0;
+  font-size: 48px;
+  font-weight: 800;
+  display: flex;
+  align-items: baseline;
+}
+
+.plan-price span {
+  font-size: 16px;
+  font-weight: 400;
+  color: #888;
+  margin-left: 5px;
+}
+
+.plan-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 30px 0;
+  flex-grow: 1;
+}
+
+.plan-features li {
+  margin-bottom: 12px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.plan-features li::before {
+  content: "✓";
+  color: #2a2d32;
+  font-weight: bold;
+}
+
+.btn-full {
+  width: 100%;
+  padding: 15px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 16px;
+  text-align: center;
+  transition: all 0.2s;
+  font-family: monospace;
+}
+
+/* Shrink effect for plans buttons */
+.btn-full:active {
+  transform: scale(0.95);
+}
+
+.btn-dark {
+  background: #000;
+  color: white;
+  border: 2px solid #000;
+}
+.btn-dark:hover {
+  background: #333;
+}
+
+.btn-light {
+  background: white;
+  color: black;
+  border: 2px solid black;
+}
+.btn-light:hover {
+  background: #f0f0f0;
+}
+
+@media (max-width: 900px) {
+  .plans-grid {
+    grid-template-columns: 1fr;
+  }
+  .plan-card {
+    max-width: 400px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* Team Section - Updated for Loop and smaller size */
+.team-section-wrapper {
+  overflow: hidden; /* Hides the scrollbar */
+  width: 100%;
+  /* Optional: nice fade on edges */
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 5%,
+    black 95%,
+    transparent
+  );
+}
+
+.team-track {
+  display: flex;
+  gap: 30px;
+  width: max-content; /* Ensures track is as wide as content */
+  animation: scroll 50s linear infinite;
+  padding: 10px 0; /* small buffer */
+}
+
+/* NOTE: Hover effect removed from CSS to prevent jumping. Added in JS below. */
+
+/* Animation for moving left */
+@keyframes scroll {
+  to {
+    transform: translateX(
+      -50%
+    ); /* Move half way (since we duplicate content) */
+  }
+}
+
+.team-card {
+  background: #e0eaee;
+  border-radius: 12px;
+  /* Reduced padding from 30px to make it smaller */
+  padding: 20px 20px 50px 20px;
+  position: relative;
+  min-height: 160px; /* Reduced height */
+  min-width: 260px; /* Fixed width for consistent scrolling */
+  flex-shrink: 0; /* Prevent shrinking */
+  text-align: center; /* Center text for better look in slider */
+}
+
+.team-card h3 {
+  font-size: 18px; /* Slightly smaller font */
+  font-weight: 800;
+  margin: 0 0 8px 0;
+}
+
+.team-card p {
+  margin: 0;
+  font-size: 13px; /* Slightly smaller font */
+  opacity: 0.6;
+  line-height: 1.4;
+}
+
+.team-img {
+  position: absolute;
+  bottom: -30px; /* Adjusted overlap */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px; /* Smaller image */
+  height: 90px;
+  border-radius: 16px;
+  border: 4px solid white;
+  background-size: cover;
+}
+
+/* Team Patterns */
+.t-pattern-1 {
+  background: radial-gradient(circle at center, #ffd782 0%, #ffbd3f 100%);
+  background-image: url("data:image/svg+xml,%3Csvg width='6' height='6' viewBox='0 0 6 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.4' fill-rule='evenodd'%3E%3Cpath d='M5 0h1L0 6V5zM6 5v1H5z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.t-pattern-2 {
+  background: #00bfff;
+  background-image: radial-gradient(#d4af37 15%, transparent 16%),
+    radial-gradient(#d4af37 15%, transparent 16%);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+}
+.t-pattern-3 {
+  background: linear-gradient(135deg, #42e695 0%, #3bb2b8 100%);
+}
+/* New Patterns for members 4 and 5 */
+.t-pattern-4 {
+  background: radial-gradient(circle, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+  background-image: radial-gradient(#fff 15%, transparent 16%);
+  background-size: 10px 10px;
+}
+.t-pattern-5 {
+  background: #8ec5fc;
+  background-image: linear-gradient(62deg, #8ec5fc 0%, #e0c3fc 100%);
+}
+
+/* Spacer for the overlapping images at bottom of page */
+.spacer-bottom {
+  height: 60px;
+}
+
+/* --- FOOTER CSS --- */
+.footer {
+  padding: 80px 50px;
+  background: #2a2d32; /* Changed to Dark Theme Color */
+  color: #e8f2f6; /* Changed text to Light Theme Color */
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.footer-brand {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-brand h2 {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  color: #e8f2f6; /* Ensure heading is light */
+}
+
+.footer-brand p {
+  opacity: 0.7;
+  margin-bottom: 30px;
+  max-width: 300px;
+  line-height: 1.5;
+  font-size: 15px;
+}
+
+.social-links {
+  display: flex;
+  gap: 20px;
+}
+
+.social-icon {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  /* Updated transition to include transform */
+  transition: opacity 0.2s, transform 0.2s;
+  color: #e8f2f6; /* Changed icon color to white */
+}
+
+.social-icon:hover {
+  opacity: 0.6;
+  transform: scale(1.1); /* Optional: Grow slightly on hover for consistency */
+}
+
+/* Shrink effect for Social Icons */
+.social-icon:active {
+  transform: scale(0.95);
+}
+
+.footer-links {
+  display: flex;
+  gap: 80px;
+  flex-wrap: wrap;
+}
+
+.footer-column h4 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 20px 0;
+  color: #e8f2f6; /* Ensure column title is light */
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: block; /* Reset flex if inherited */
+}
+
+.footer-column ul li {
+  margin-bottom: 12px;
+}
+
+.footer-column ul li a {
+  text-decoration: none;
+  color: #e8f2f6; /* Changed link color to white */
+  opacity: 0.6;
+  transition: opacity 0.2s;
+  font-weight: 500;
+}
+
+.footer-column ul li a:hover {
+  opacity: 1;
+}
+
+@media (max-width: 900px) {
+  .footer {
+    flex-direction: column;
+    gap: 60px;
+  }
+  .footer-links {
+    gap: 40px;
+    justify-content: space-between;
+  }
+}

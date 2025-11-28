@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+    rel="stylesheet" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home-Grid</title>
+
+  <style>
+    /* --- CSS VARIABLES FOR TEXT COLORS --- */
+    :root {
+      --text-dark: #272838;
+      /* Change this to update all dark text */
+      --text-light: #afcbd5;
+      /* Change this to update all light text */
+      --highlight-red: #a41f13;
+      /* New Red Color */
+      /* Added for Pricing */
+      --accent-blue: #306ce9;
+    }
+
+    /* --- ICONS8 MASKING SETUP --- */
+    /* This allows us to color the icons using CSS variables */
+    .icon-base {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      background-color: currentColor;
+      /* Inherits color from text or set explicitly */
+      -webkit-mask-size: contain;
+      mask-size: contain;
+      -webkit-mask-position: center;
+      mask-position: center;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      vertical-align: middle;
+    }
+
+    /* Specific Icon URLs */
+    .icon-birdhouse {
+      -webkit-mask-image: url(https://img.icons8.com/?size=100&id=OXVih02dFZ53&format=png&color=000000);
+      mask-image: url(https://img.icons8.com/?size=100&id=OXVih02dFZ53&format=png&color=000000);
+    }
+
+    .icon-cart {
+      -webkit-mask-image: url(https://img.icons8.com/?size=100&id=bsZaYrh2dJcU&format=png&color=000000);
+      mask-image: url(https://img.icons8.com/?size=100&id=bsZaYrh2dJcU&format=png&color=000000);
+    }
+
+    .icon-user {
+      -webkit-mask-image: url(https://img.icons8.com/ios/50/user-male-circle.png);
+      mask-image: url(https://img.icons8.com/ios/50/user-male-circle.png);
+    }
+
+    .icon-truck {
+      -webkit-mask-image: url(https://img.icons8.com/ios/50/delivery.png);
+      mask-image: url(https://img.icons8.com/ios/50/delivery.png);
+    }
+
+    .icon-bag {
+      -webkit-mask-image: url(https://img.icons8.com/ios/50/shopping-bag.png);
+      mask-image: url(https://img.icons8.com/ios/50/shopping-bag.png);
+    }
+
+    .icon-plus {
+      -webkit-mask-image: url(https://img.icons8.com/ios/50/plus.png);
+      mask-image: url(https://img.icons8.com/ios/50/plus.png);
+    }
+
+    .icon-instagram {
+      -webkit-mask-image: url(https://img.icons8.com/ios/50/instagram-new.png);
+      mask-image: url(https://img.icons8.com/ios/50/instagram-new.png);
+    }
+
+    .icon-linkedin {
+      -webkit-mask-image: url(https://img.icons8.com/ios/50/linkedin.png);
+      mask-image: url(https://img.icons8.com/ios/50/linkedin.png);
+    }
+
+    .icon-twitter {
+      -webkit-mask-image: url(https://img.icons8.com/ios/50/twitter.png);
+      mask-image: url(https://img.icons8.com/ios/50/twitter.png);
+    }
+
+    .icon-facebook {
+      -webkit-mask-image: url(https://img.icons8.com/ios/50/facebook.png);
+      mask-image: url(https://img.icons8.com/ios/50/facebook.png);
+    }
+
+    /* --- MERGED CSS FROM style.css --- */
+    body {
+      margin: 0;
+      font-family: monospace;
+      background: #e8f2f6;
+      /* Original Background Color Kept */
+      color: var(--text-dark);
+      /* Updated to Variable */
+      overflow-x: hidden;
+      /* Performance fix: font-smoothing */
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* --- NEW SMOOTH REVEAL ANIMATION CSS --- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(60px);
+      /* Performance: promote to layer */
+      will-change: opacity, transform;
+      transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Highlight Class for "PROBLEM" */
+    .highlight-red {
+      color: var(--highlight-red);
+    }
+
+    /* --------------------------------------- */
+
+    .navbar {
+      display: flex;
+      letter-spacing: 4px;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background: #e8f2f6;
+      /* Original Background */
+      border-bottom: 1px solid rgba(42, 45, 50, 0.2);
+      position: relative;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: "Inter", sans-serif;
+      font-size: 50px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #logo {
+      width: 45px;
+      height: 45px;
+      background-color: var(--text-dark);
+      /* Ensure logo icon gets color */
+    }
+
+    .logo a {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 40px;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      font-size: x-large;
+      color: var(--text-dark);
+      /* Updated to Variable */
+      position: relative;
+      display: inline-block;
+      transition: transform 0.3s ease-in-out;
+    }
+
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background-color: var(--text-dark);
+      /* Updated to Variable */
+      transition: width 0.3s ease-in-out;
+    }
+
+    nav ul li a:hover {
+      transform: scale(1.1);
+    }
+
+    nav ul li a:active {
+      transform: scale(0.95);
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    nav ul li a.active::after {
+      width: 100%;
+    }
+
+    .nav-icons {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-icon {
+      width: 24px;
+      height: 24px;
+      /* Replaced 'color' with 'background-color' for Masking */
+      background-color: var(--text-dark);
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    #cart {
+      padding-right: 10px;
+    }
+
+    .nav-icon:hover {
+      opacity: 0.7;
+      transform: scale(1.1);
+    }
+
+    .nav-icon:active {
+      transform: scale(0.95);
+    }
+
+    @media (max-width: 900px) {
+      .navbar {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .nav-icons {
+        margin-top: 10px;
+      }
+    }
+
+    .hero {
+      display: flex;
+      width: 100%;
+      padding: 0;
+      padding-top: 40px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-text {
+      width: 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-sizing: border-box;
+      padding: 40px;
+    }
+
+    .hero-text h1 {
+      font-size: 60px;
+      font-weight: 800;
+      width: 100%;
+      max-width: 500px;
+      margin-bottom: 10px;
+    }
+
+    .hero-text p {
+      margin-top: 10px;
+      font-size: 18px;
+      opacity: 0.8;
+    }
+
+    .buttons {
+      margin-top: 25px;
+      display: flex;
+      gap: 20px;
+      width: 100%;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-img {
+      width: 50%;
+      display: flex;
+      justify-content: flex-end;
+      /* Performance: avoid repaints on image */
+      transform: translateZ(0);
+    }
+
+    .hero-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-top-left-radius: 20px;
+      border-bottom-left-radius: 20px;
+      box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-primary {
+      padding: 7.85px 22px;
+      background: var(--text-dark);
+      /* Matches text color theme */
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+      font-family: monospace;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      padding: 7px 20px;
+      font-size: 19px;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.95);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: var(--text-dark);
+      /* Updated to Variable */
+      font-size: x-large;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: monospace;
+      position: relative;
+      display: inline-block;
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .btn-outline::before {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background-color: var(--text-dark);
+      /* Updated to Variable */
+      transition: width 0.3s ease-in-out;
+    }
+
+    .btn-outline::after {
+      content: "\27F6";
+      position: absolute;
+      top: 45%;
+      right: -30px;
+      transform: translateY(-50%) translateX(-10px);
+      opacity: 0;
+      transition: all 0.3s ease-in-out;
+      color: var(--text-dark);
+      /* Updated to Variable */
+      font-size: 20px;
+      pointer-events: none;
+    }
+
+    .btn-outline:hover {
+      background: transparent;
+      transform: scale(1.1);
+    }
+
+    .btn-outline:active {
+      transform: scale(0.95) !important;
+    }
+
+    .btn-outline:hover::before {
+      width: 100%;
+    }
+
+    .btn-outline:hover::after {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    @media (max-width: 1024px) {
+      .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 40px;
+        padding: 40px 20px;
+      }
+
+      .hero-text {
+        width: 100%;
+        align-items: center;
+      }
+
+      .hero-text h1 {
+        width: 100%;
+        font-size: 36px;
+      }
+
+      .buttons {
+        justify-content: center;
+      }
+
+      .hero-img {
+        width: 100%;
+      }
+
+      .hero-img img {
+        border-radius: 20px;
+      }
+    }
+
+    .quote {
+      text-align: center;
+      padding: 80px 50px;
+    }
+
+    .quote h2 {
+      font-size: 32px;
+      font-weight: 800;
+      width: 70%;
+      margin: auto;
+      line-height: 1.4;
+    }
+
+    .profile {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-color: #ddd;
+    }
+
+    .profile-info h3 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .profile-info p {
+      margin: 0;
+      opacity: 0.7;
+    }
+
+    /* --- SECTIONS CSS --- */
+    .section-container {
+      padding: 60px 50px;
+    }
+
+    .section-title {
+      font-size: 42px;
+      font-weight: 800;
+      margin-bottom: 40px;
+      color: var(--text-dark);
+      /* Updated to Variable */
+    }
+
+    @media (max-width: 768px) {
+      .section-container {
+        padding: 40px 20px;
+      }
+
+      .section-title {
+        font-size: 32px;
+        margin-bottom: 30px;
+      }
+    }
+
+    /* --- SERVICES SECTION --- */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      position: relative;
+      height: 300px;
+      border-radius: 16px;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      /* Performance: box-shadow is heavy, made lighter or optimize */
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease;
+      /* Performance: promote to layer */
+      backface-visibility: hidden;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      cursor: pointer;
+    }
+
+    .service-content-overlay {
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      padding: 30px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Left Aligned Text */
+    .overlay-left {
+      left: 0;
+      text-align: left;
+      align-items: flex-start;
+      background: linear-gradient(to right,
+          rgba(232, 242, 246, 0.95),
+          rgba(232, 242, 246, 0.7) 80%,
+          transparent);
+    }
+
+    /* Right Aligned Text */
+    .overlay-right {
+      right: 0;
+      left: auto;
+      text-align: right;
+      align-items: flex-end;
+      background: linear-gradient(to left,
+          rgba(232, 242, 246, 0.95),
+          rgba(232, 242, 246, 0.7) 80%,
+          transparent);
+    }
+
+    /* Dark Mode Overlay */
+    .overlay-right-dark {
+      right: 0;
+      left: auto;
+      text-align: right;
+      align-items: flex-end;
+      background: linear-gradient(to left,
+          rgba(0, 0, 0, 0.8),
+          rgba(0, 0, 0, 0.5) 80%,
+          transparent);
+    }
+
+    .overlay-right-dark h3,
+    .overlay-right-dark p {
+      color: white !important;
+    }
+
+    .overlay-right-dark p {
+      opacity: 0.9 !important;
+    }
+
+    .service-content-overlay h3 {
+      margin: 0 0 10px 0;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-dark);
+      /* Updated to Variable */
+    }
+
+    .service-content-overlay p {
+      margin: 0;
+      font-size: 16px;
+      opacity: 0.8;
+      line-height: 1.5;
+      color: var(--text-dark);
+      /* Updated to Variable */
+    }
+
+    @media (max-width: 1024px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .service-content-overlay {
+        width: 100% !important;
+        background: rgba(232, 242, 246, 0.9) !important;
+        text-align: left !important;
+        align-items: flex-start !important;
+        left: 0 !important;
+        right: auto !important;
+        padding: 20px !important;
+      }
+
+      .overlay-right-dark {
+        background: rgba(0, 0, 0, 0.85) !important;
+      }
+    }
+
+    /* --- UPDATED PLANS CSS (Targeting new Structure) --- */
+    #plans {
+      background: #f8f9fb;
+      /* Lighter background for pricing */
+      border-radius: 40px;
+      margin: 20px;
+      font-family: "Inter", sans-serif;
+    }
+
+    .plans-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-bottom: 20px;
+    }
+
+    .plan-card {
+      background: white;
+      border-radius: 24px;
+      padding: 40px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+      max-width: 320px;
+      box-sizing: border-box;
+      transition: transform 0.3s ease;
+      position: relative;
+      border: 2px solid transparent;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    }
+
+    .plan-card:hover {
+      transform: translateY(-5px);
+    }
+
+    /* Highlight the middle card */
+    .plan-card.popular {
+      border: 2px solid var(--accent-blue);
+      z-index: 10;
+    }
+
+    .plan-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 25px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: white;
+    }
+
+    .badge-dark {
+      background: #272838;
+    }
+
+    .badge-blue {
+      background: var(--accent-blue);
+    }
+
+    .plan-title {
+      font-size: 32px;
+      font-weight: 800;
+      margin: 0 0 10px 0;
+      color: var(--text-dark);
+    }
+
+    .plan-features {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 30px 0;
+      width: 100%;
+    }
+
+    .plan-features li {
+      color: #666;
+      font-size: 15px;
+      padding: 10px 0;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .plan-features li:last-child {
+      border-bottom: none;
+    }
+
+    .plan-price-block {
+      margin-top: auto;
+      margin-bottom: 30px;
+    }
+
+    .price-main {
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--text-dark);
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .price-main span {
+      font-size: 16px;
+      font-weight: 600;
+      color: #888;
+      margin-left: 4px;
+    }
+
+    .price-sub {
+      font-size: 14px;
+      color: #888;
+      margin-top: 5px;
+    }
+
+    .btn-select-plan {
+      background: var(--accent-blue);
+      color: white;
+      width: 100%;
+      padding: 16px;
+      border-radius: 12px;
+      border: none;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      font-family: "Inter", sans-serif;
+    }
+
+    .btn-select-plan:hover {
+      opacity: 0.9;
+    }
+
+    .btn-select-plan:active {
+      transform: scale(0.98);
+    }
+
+    /* Team Section */
+    .team-section-wrapper {
+      overflow: hidden;
+      width: 100%;
+      mask-image: linear-gradient(to right,
+          transparent,
+          black 5%,
+          black 95%,
+          transparent);
+    }
+
+    .team-track {
+      display: flex;
+      gap: 30px;
+      width: max-content;
+      animation: scroll 50s linear infinite;
+      padding: 10px 0;
+      /* Performance: Promote layer */
+      will-change: transform;
+    }
+
+    @keyframes scroll {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .team-card {
+      background: #e0eaee;
+      border-radius: 12px;
+      padding: 20px 20px 50px 20px;
+      position: relative;
+      min-height: 160px;
+      min-width: 260px;
+      flex-shrink: 0;
+      text-align: center;
+      /* --- ADDED TRANSITION FOR SMOOTH SCALING --- */
+      transition: transform 0.3s ease;
+    }
+
+    /* --- ADDED HOVER EFFECT TO SCALE UP --- */
+    .team-card:hover {
+      transform: scale(1.05);
+      z-index: 10;
+      /* Optional: Brings it forward slightly if needed */
+    }
+
+    .team-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0 0 8px 0;
+    }
+
+    .team-card p {
+      margin: 0;
+      font-size: 13px;
+      opacity: 0.6;
+      line-height: 1.4;
+    }
+
+    .team-img {
+      position: absolute;
+      bottom: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 90px;
+      border-radius: 16px;
+      border: 4px solid white;
+      background-size: cover;
+    }
+
+    /* Team Patterns */
+    .t-pattern-1 {
+      background: radial-gradient(circle at center, #ffd782 0%, #ffbd3f 100%);
+      background-image: url("data:image/svg+xml,%3Csvg width='6' height='6' viewBox='0 0 6 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.4' fill-rule='evenodd'%3E%3Cpath d='M5 0h1L0 6V5zM6 5v1H5z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .t-pattern-2 {
+      background: #00bfff;
+      background-image: radial-gradient(#d4af37 15%, transparent 16%),
+        radial-gradient(#d4af37 15%, transparent 16%);
+      background-size: 30px 30px;
+      background-position: 0 0, 15px 15px;
+    }
+
+    .t-pattern-3 {
+      background: linear-gradient(135deg, #42e695 0%, #3bb2b8 100%);
+    }
+
+    .t-pattern-4 {
+      background: radial-gradient(circle,
+          #ff9a9e 0%,
+          #fecfef 99%,
+          #fecfef 100%);
+      background-image: radial-gradient(#fff 15%, transparent 16%);
+      background-size: 10px 10px;
+    }
+
+    .t-pattern-5 {
+      background: #8ec5fc;
+      background-image: linear-gradient(62deg, #8ec5fc 0%, #e0c3fc 100%);
+    }
+
+    .spacer-bottom {
+      height: 60px;
+    }
+
+    /* --- STATS SECTION --- */
+    .stats-section {
+      background: var(--text-dark);
+      color: white;
+      padding: 80px 50px;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .stat-item {
+      text-align: center;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .stat-number {
+      font-size: 56px;
+      font-weight: 900;
+      margin-bottom: 10px;
+      color: var(--accent-blue);
+      font-family: "Inter", sans-serif;
+    }
+
+    .stat-label {
+      font-size: 18px;
+      opacity: 0.9;
+      font-weight: 600;
+    }
+
+    /* --- HOW IT WORKS SECTION --- */
+    .how-it-works {
+      background: white;
+      padding: 80px 50px;
+    }
+
+    .steps-container {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      flex-wrap: wrap;
+      margin-top: 50px;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .step-item {
+      flex: 1;
+      min-width: 250px;
+      max-width: 300px;
+      position: relative;
+      text-align: center;
+    }
+
+    .step-number {
+      font-size: 80px;
+      font-weight: 900;
+      color: rgba(0, 0, 0, 0.03);
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 0;
+      font-family: "Inter", sans-serif;
+    }
+
+    .step-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-icon-wrapper {
+      width: 80px;
+      height: 80px;
+      background: var(--accent-blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 25px;
+    }
+
+    .step-icon {
+      width: 40px;
+      height: 40px;
+      background-color: white;
+    }
+
+    .step-title {
+      font-weight: 800;
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .step-description {
+      font-size: 16px;
+      opacity: 0.7;
+      line-height: 1.6;
+    }
+
+    /* --- FAQ SECTION --- */
+    .faq-section {
+      background: var(--bg-light);
+      padding: 80px 50px;
+    }
+
+    .faq-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: white;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      transition: box-shadow 0.3s;
+    }
+
+    .faq-item:hover {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .faq-question {
+      padding: 25px 30px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      padding: 0 30px;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 500px;
+      padding: 0 30px 25px 30px;
+    }
+
+    .faq-toggle {
+      font-size: 24px;
+      transition: transform 0.3s;
+      color: var(--accent-blue);
+    }
+
+    .faq-item.active .faq-toggle {
+      transform: rotate(45deg);
+    }
+
+    @media (max-width: 768px) {
+      .stats-section {
+        padding: 60px 30px;
+      }
+
+      .how-it-works,
+      .faq-section {
+        padding: 60px 30px;
+      }
+
+      .steps-container {
+        gap: 40px;
+      }
+    }
+
+    /* Footer */
+    .footer {
+      padding: 80px 50px;
+      background: #2a2d32;
+      /* Original Dark Background */
+      color: var(--text-light);
+      /* Updated to Variable */
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .footer-brand {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .footer-brand h2 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 20px;
+      color: var(--text-light);
+      /* Updated to Variable */
+    }
+
+    .footer-brand p {
+      opacity: 0.7;
+      margin-bottom: 30px;
+      max-width: 300px;
+      line-height: 1.5;
+      font-size: 15px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .social-icon {
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+      /* Changed color to background-color for masking */
+      background-color: var(--text-light);
+    }
+
+    .social-icon:hover {
+      opacity: 0.6;
+      transform: scale(1.1);
+    }
+
+    .social-icon:active {
+      transform: scale(0.95);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 80px;
+      flex-wrap: wrap;
+    }
+
+    .footer-column h4 {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 20px 0;
+      color: var(--text-light);
+      /* Updated to Variable */
+    }
+
+    .footer-column ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: block;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 12px;
+    }
+
+    .footer-column ul li a {
+      text-decoration: none;
+      color: var(--text-light);
+      /* Updated to Variable */
+      opacity: 0.6;
+      transition: opacity 0.2s;
+      font-weight: 500;
+    }
+
+    .footer-column ul li a:hover {
+      opacity: 1;
+    }
+
+    @media (max-width: 900px) {
+      .footer {
+        flex-direction: column;
+        gap: 60px;
+      }
+
+      .footer-links {
+        gap: 40px;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <!-- Updated Icon -->
+      <span class="icon-base icon-birdhouse nav-icon" id="logo"></span>
+      <a href="index.html">HOME–GRID</a>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active">HOME</a></li>
+        <li><a href="daily-helper.html">DAILY HELPER</a></li>
+        <li><a href="groceries.html">GROCERIES</a></li>
+        <li><a href="services.html">SERVICES</a></li>
+        <li><a href="complete.html">COMPLETE</a></li>
+      </ul>
+    </nav>
+    <div class="nav-icons">
+      <!-- Updated Icons -->
+      <span class="icon-base icon-cart nav-icon" id="cart"></span>
+      <span class="icon-base icon-user nav-icon"></span>
+    </div>
+  </header>
+
+  <!-- ADDED .reveal CLASS to Hero -->
+  <section class="hero reveal">
+    <div class="hero-text">
+      <!-- HIGHLIGHTED PROBLEM WITH CLASS -->
+      <h1>MANY <span class="highlight-red">PROBLEM</span> ONE SOLUTION</h1>
+      <p>A DAILY HELPER FOR ALL OF YOUR NEEDS.</p>
+      <div class="buttons">
+        <button class="btn-primary" onclick="window.location.href='daily-helper.html'">
+          GET NOW
+        </button>
+        <button class="btn-outline" onclick="document.getElementById('services-section').scrollIntoView({behavior:'smooth'})">EXPLORE</button>
+      </div>
+    </div>
+
+    <div class="hero-img">
+      <!-- Added loading="eager" for hero image since it's above fold -->
+      <img src="image.jpg" onerror="this.src='https://placehold.co/600x400?text=Cleaning+Team'" alt="Home Helper"
+        loading="eager" />
+    </div>
+  </section>
+
+  <!-- ADDED .reveal CLASS -->
+  <section class="quote reveal">
+    <!-- UPDATED QUOTE TEXT -->
+    <h2>"WE HANDLE THE DETAILS. YOU ENJOY THE VIEW."</h2>
+
+    <div class="profile">
+      <img src="https://ui-avatars.com/api/?name=Andi+Antennae&background=ffccaa&color=fff" alt="Profile" class="avatar"
+        loading="lazy" />
+      <div class="profile-info">
+        <h3>Andi Antennae</h3>
+        <p>Transport at Suite Nectar</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS SECTION -->
+  <section class="stats-section reveal">
+    <div class="stat-item">
+      <div class="stat-number">10K+</div>
+      <div class="stat-label">Happy Customers</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">500+</div>
+      <div class="stat-label">Expert Helpers</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">50K+</div>
+      <div class="stat-label">Services Completed</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">4.9★</div>
+      <div class="stat-label">Average Rating</div>
+    </div>
+  </section>
+
+  <!-- ADDED .reveal CLASS -->
+  <section class="section-container reveal" id="services-section">
+    <h2 class="section-title">Services at Finest</h2>
+    <div class="services-grid">
+      <!-- Card 1 (Left Col): ac-1(left) -->
+      <div class="service-card" style="background-image: url('ac-1\(left\).png')" onclick="window.location.href='services.html'">
+        <div class="service-content-overlay overlay-left">
+          <h3>AC Repair</h3>
+          <p>Professional AC servicing and repair to keep you cool.</p>
+        </div>
+      </div>
+
+      <!-- Card 2 (Right Col): plumber-2(right) -->
+      <div class="service-card" style="background-image: url('plumber-2\(right\).png')" onclick="window.location.href='services.html'">
+        <div class="service-content-overlay overlay-right">
+          <h3>Plumbing Services</h3>
+          <p>Expert solutions for all your leaks and pipe issues.</p>
+        </div>
+      </div>
+
+      <!-- Card 3 (Left Col): groceries-3(right) - DARK MODE -->
+      <div class="service-card" style="background-image: url('groceries-3\(right\).png')" onclick="window.location.href='groceries.html'">
+        <div class="service-content-overlay overlay-right-dark">
+          <h3>Grocery Delivery</h3>
+          <p>Fresh groceries delivered safely to your doorstep.</p>
+        </div>
+      </div>
+
+      <!-- Card 4 (Right Col): dry clean-4(right) -->
+      <div class="service-card" style="background-image: url('dry\ clean-4\(right\).png')" onclick="window.location.href='services.html'">
+        <div class="service-content-overlay overlay-right">
+          <h3>Dry Cleaning</h3>
+          <p>Premium care for your delicate fabrics and clothes.</p>
+        </div>
+      </div>
+
+      <!-- Card 5 (Left Col): bathroom-5(left) -->
+      <div class="service-card" style="background-image: url('bathroom-5\(left\).png')" onclick="window.location.href='services.html'">
+        <div class="service-content-overlay overlay-left">
+          <h3>Bathroom Cleaning</h3>
+          <p>Deep cleaning services for a sparkling bathroom.</p>
+        </div>
+      </div>
+
+      <!-- Card 6 (Right Col): window-6(left) -->
+      <div class="service-card" style="background-image: url('window-6\(left\).png')" onclick="window.location.href='services.html'">
+        <div class="service-content-overlay overlay-left">
+          <h3>Window Washing</h3>
+          <p>Crystal clear windows with our professional cleaning.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADDED .reveal CLASS -->
+  <section class="section-container reveal" style="overflow: hidden">
+    <h2 class="section-title">About Team-</h2>
+    <div class="team-section-wrapper">
+      <div class="team-track">
+        <!-- Team 1 -->
+        <div class="team-card">
+          <h3>Ojas Chauhan</h3>
+          <p>Call out a feature.</p>
+          <div class="team-img t-pattern-1"></div>
+        </div>
+        <!-- Team 2 -->
+        <div class="team-card">
+          <h3>Krishna Agarwal</h3>
+          <p>Call out a feature.</p>
+          <div class="team-img t-pattern-2"></div>
+        </div>
+        <!-- Team 3 -->
+        <div class="team-card">
+          <h3>Tushant Sharma</h3>
+          <p>Call out a feature.</p>
+          <div class="team-img t-pattern-3"></div>
+        </div>
+        <!-- Team 4 -->
+        <div class="team-card">
+          <h3>Meet Gupta</h3>
+          <p>Call out a feature.</p>
+          <div class="team-img t-pattern-4"></div>
+        </div>
+        <!-- Team 5 -->
+        <div class="team-card">
+          <h3>Ojas Chauhan</h3>
+          <p>Call out a feature.</p>
+          <div class="team-img t-pattern-1"></div>
+        </div>
+        <!-- Team 2 -->
+        <div class="team-card">
+          <h3>Krishna Agarwal</h3>
+          <p>Call out a feature.</p>
+          <div class="team-img t-pattern-2"></div>
+        </div>
+        <!-- Team 3 -->
+        <div class="team-card">
+          <h3>Tushant Sharma</h3>
+          <p>Call out a feature.</p>
+          <div class="team-img t-pattern-3"></div>
+        </div>
+        <!-- Team 4 -->
+        <div class="team-card">
+          <h3>Meet Gupta</h3>
+          <p>Call out a feature.</p>
+          <div class="team-img t-pattern-4"></div>
+        </div>
+        <!-- Team 5 -->
+        <div class="team-card">
+          <h3>Vanshik</h3>
+          <p>Call out a feature.</p>
+          <div class="team-img t-pattern-5"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS SECTION -->
+  <section class="how-it-works reveal">
+    <h2 class="section-title">How It Works</h2>
+    <div class="steps-container">
+      <div class="step-item">
+        <div class="step-number">01</div>
+        <div class="step-content">
+          <div class="step-icon-wrapper">
+            <span class="icon-base icon-bag step-icon" style="
+              mask-image: url(https://img.icons8.com/ios/50/shopping-bag.png);
+              -webkit-mask-image: url(https://img.icons8.com/ios/50/shopping-bag.png);
+            "></span>
+          </div>
+          <div class="step-title">Choose Your Service</div>
+          <p class="step-description">Browse our wide range of services and select what you need.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-number">02</div>
+        <div class="step-content">
+          <div class="step-icon-wrapper">
+            <span class="icon-base icon-cart step-icon"></span>
+          </div>
+          <div class="step-title">Book & Schedule</div>
+          <p class="step-description">Pick a convenient time slot that works for you.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-number">03</div>
+        <div class="step-content">
+          <div class="step-icon-wrapper">
+            <span class="icon-base icon-truck step-icon"></span>
+          </div>
+          <div class="step-title">Get It Done</div>
+          <p class="step-description">Our expert arrives and completes the job to perfection.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section class="faq-section reveal">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <div class="faq-container">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>How quickly can I get a helper?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>We offer same-day service for most requests. Book in the morning and get service by afternoon. Emergency services are available 24/7.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Are your helpers verified and insured?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Yes! All our helpers undergo thorough background checks, identity verification, and are fully insured. Your safety is our priority.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>What if I'm not satisfied with the service?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>We offer a 100% satisfaction guarantee. If you're not happy, we'll send someone else to fix it or provide a full refund.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Can I book recurring services?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Absolutely! We offer weekly, bi-weekly, and monthly subscription plans. You can customize the frequency to match your needs.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>What payment methods do you accept?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>We accept all major credit cards, debit cards, digital wallets, and cash on delivery for select services.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="spacer-bottom"></div>
+
+  <!-- ADDED .reveal CLASS -->
+  <footer class="footer reveal">
+    <div class="footer-brand">
+      <h2>HOME-GRID</h2>
+      <p>Your trusted partner for all home services. From daily helpers to emergency repairs, we've got you covered with quality, reliability, and convenience.</p>
+      <div class="social-links">
+        <!-- Updated Icons -->
+        <span class="icon-base icon-instagram social-icon"></span>
+        <span class="icon-base icon-linkedin social-icon"></span>
+        <span class="icon-base icon-twitter social-icon"></span>
+        <span class="icon-base icon-facebook social-icon"></span>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <div class="footer-column">
+        <h4>Features</h4>
+        <ul>
+          <li><a href="#">Core features</a></li>
+          <li><a href="#">Pro experience</a></li>
+          <li><a href="#">Integrations</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Learn more</h4>
+        <ul>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Case studies</a></li>
+          <li><a href="#">Customer stories</a></li>
+          <li><a href="#">Best practices</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Support</a></li>
+          <li><a href="#">Legal</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // REMOVED LUCIDE INITIALIZATION
+
+    const navLinks = document.querySelectorAll("nav ul li a");
+    navLinks.forEach((link) => {
+      link.addEventListener("click", function (e) {
+        navLinks.forEach((nav) => nav.classList.remove("active"));
+        this.classList.add("active");
+      });
+    });
+
+    const track = document.querySelector(".team-track");
+    track.addEventListener("mouseenter", () => {
+      const anims = track.getAnimations();
+      anims.forEach((anim) => {
+        anim.playbackRate = 0.5;
+      });
+    });
+    track.addEventListener("mouseleave", () => {
+      const anims = track.getAnimations();
+      anims.forEach((anim) => {
+        anim.playbackRate = 1;
+      });
+    });
+
+    /* --- NEW SMOOTH REVEAL LOGIC --- */
+    // Select all elements with the 'reveal' class
+    const revealElements = document.querySelectorAll(".reveal");
+
+    // Create an Intersection Observer
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          // If the element is in the viewport
+          if (entry.isIntersecting) {
+            // Add the 'active' class to trigger the CSS transition
+            entry.target.classList.add("active");
+
+            // IMPORTANT: Unobserve the element so it doesn't trigger again
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        root: null, // Use the browser viewport as the root
+        threshold: 0.15, // Trigger when 15% of the element is visible
+      }
+    );
+
+    // Start observing each element
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    // FAQ Toggle Function
+    function toggleFaq(element) {
+      const faqItem = element.parentElement;
+      const isActive = faqItem.classList.contains('active');
+      
+      // Close all FAQ items
+      document.querySelectorAll('.faq-item').forEach(item => {
+        item.classList.remove('active');
+      });
+      
+      // Open clicked item if it wasn't active
+      if (!isActive) {
+        faqItem.classList.add('active');
+      }
+    }
+  </script>
+</body>
+
+</html>

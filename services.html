@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Services | Home-Grid</title>
+
+    <style>
+        /* --- CSS VARIABLES (MATCHING REFERENCE) --- */
+        :root {
+            --text-dark: #272838;
+            --text-light: #afcbd5;
+            --highlight-red: #a41f13;
+            --accent-blue: #306ce9;
+            --bg-light: #f8f9fb;
+            --bg-main: #e8f2f6;
+        }
+
+        /* --- CORE STYLES --- */
+        body {
+            margin: 0;
+            font-family: monospace;
+            background: var(--bg-main);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* --- ICONS8 MASKING SETUP --- */
+        .icon-base {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background-color: currentColor;
+            -webkit-mask-size: contain;
+            mask-size: contain;
+            -webkit-mask-position: center;
+            mask-position: center;
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            vertical-align: middle;
+        }
+
+        /* Reference Icons */
+        .icon-birdhouse {
+            mask-image: url(https://img.icons8.com/?size=100&id=OXVih02dFZ53&format=png&color=000000);
+            -webkit-mask-image: url(https://img.icons8.com/?size=100&id=OXVih02dFZ53&format=png&color=000000);
+        }
+
+        .icon-cart {
+            mask-image: url(https://img.icons8.com/?size=100&id=bsZaYrh2dJcU&format=png&color=000000);
+            -webkit-mask-image: url(https://img.icons8.com/?size=100&id=bsZaYrh2dJcU&format=png&color=000000);
+        }
+
+        .icon-user {
+            mask-image: url(https://img.icons8.com/ios/50/user-male-circle.png);
+            -webkit-mask-image: url(https://img.icons8.com/ios/50/user-male-circle.png);
+        }
+
+        /* Service Specific Icons */
+        .icon-wrench {
+            mask-image: url(https://img.icons8.com/ios/50/wrench.png);
+            -webkit-mask-image: url(https://img.icons8.com/ios/50/wrench.png);
+        }
+
+        .icon-plug {
+            mask-image: url(https://img.icons8.com/ios/50/electrical.png);
+            -webkit-mask-image: url(https://img.icons8.com/ios/50/electrical.png);
+        }
+
+        .icon-water {
+            mask-image: url(https://img.icons8.com/ios/50/plumbing.png);
+            -webkit-mask-image: url(https://img.icons8.com/ios/50/plumbing.png);
+        }
+
+        .icon-broom {
+            mask-image: url(https://img.icons8.com/ios/50/broom.png);
+            -webkit-mask-image: url(https://img.icons8.com/ios/50/broom.png);
+        }
+
+        .icon-paint {
+            mask-image: url(https://img.icons8.com/ios/50/paint-roller.png);
+            -webkit-mask-image: url(https://img.icons8.com/ios/50/paint-roller.png);
+        }
+
+        .icon-bug {
+            mask-image: url(https://img.icons8.com/ios/50/bug.png);
+            -webkit-mask-image: url(https://img.icons8.com/ios/50/bug.png);
+        }
+
+        .icon-search {
+            mask-image: url(https://img.icons8.com/ios/50/search--v1.png);
+            -webkit-mask-image: url(https://img.icons8.com/ios/50/search--v1.png);
+        }
+
+        .icon-star {
+            mask-image: url(https://img.icons8.com/ios-filled/50/star--v1.png);
+            -webkit-mask-image: url(https://img.icons8.com/ios-filled/50/star--v1.png);
+        }
+
+        /* Social Icons */
+        .icon-instagram {
+            mask-image: url(https://img.icons8.com/ios/50/instagram-new.png);
+            -webkit-mask-image: url(https://img.icons8.com/ios/50/instagram-new.png);
+        }
+
+        .icon-linkedin {
+            mask-image: url(https://img.icons8.com/ios/50/linkedin.png);
+            -webkit-mask-image: url(https://img.icons8.com/ios/50/linkedin.png);
+        }
+
+        .icon-twitter {
+            mask-image: url(https://img.icons8.com/ios/50/twitter.png);
+            -webkit-mask-image: url(https://img.icons8.com/ios/50/twitter.png);
+        }
+
+        .icon-facebook {
+            mask-image: url(https://img.icons8.com/ios/50/facebook.png);
+            -webkit-mask-image: url(https://img.icons8.com/ios/50/facebook.png);
+        }
+
+        /* Smooth Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            will-change: opacity, transform;
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .highlight-red {
+            color: var(--highlight-red);
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            display: flex;
+            letter-spacing: 4px;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: var(--bg-main);
+            border-bottom: 1px solid rgba(42, 45, 50, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: "Inter", sans-serif;
+            font-size: 50px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #logo {
+            width: 45px;
+            height: 45px;
+            background-color: var(--text-dark);
+        }
+
+        .logo a {
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            font-size: x-large;
+            color: var(--text-dark);
+            position: relative;
+            display: inline-block;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        nav ul li a::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--text-dark);
+            transition: width 0.3s ease-in-out;
+        }
+
+        nav ul li a:hover {
+            transform: scale(1.1);
+        }
+
+        nav ul li a.active::after {
+            width: 100%;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            background-color: var(--text-dark);
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .nav-icon:hover {
+            opacity: 0.7;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 900px) {
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            display: flex;
+            width: 100%;
+            /* Modified padding: 50px left, 0px right for flush image */
+            padding: 60px 0 60px 50px;
+            align-items: center;
+            justify-content: space-between;
+            box-sizing: border-box;
+        }
+
+        .hero-text {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            text-align: left;
+            /* Ensure text doesn't get too wide since right padding is gone */
+            padding-right: 40px;
+        }
+
+        .hero-text h1 {
+            font-size: 60px;
+            font-weight: 800;
+            width: 100%;
+            margin-bottom: 20px;
+            line-height: 1;
+        }
+
+        .hero-text p {
+            font-size: 20px;
+            opacity: 0.8;
+            max-width: 500px;
+            margin-bottom: 40px;
+            line-height: 1.5;
+        }
+
+        /* Hero Buttons */
+        .buttons {
+            margin-top: 10px;
+            display: flex;
+            gap: 20px;
+            width: 100%;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        .btn-primary {
+            padding: 10px 24px;
+            background: var(--text-dark);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+            font-family: monospace;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.95);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: none;
+            padding: 0;
+            color: var(--text-dark);
+            font-size: x-large;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: monospace;
+            position: relative;
+            display: inline-block;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .btn-outline::before {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--text-dark);
+            transition: width 0.3s ease-in-out;
+        }
+
+        .btn-outline:hover {
+            transform: scale(1.1);
+        }
+
+        .btn-outline:hover::before {
+            width: 100%;
+        }
+
+        .hero-img {
+            width: 50%;
+            position: relative;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .hero-img img {
+            width: 100%;
+            max-width: 750px;
+            /* Increased to allow full reach */
+            /* Border radius only on the left */
+            border-radius: 24px 0 0 24px;
+            /* Shadow shifted to the left so it remains visible */
+            box-shadow: -20px 20px 0px rgba(39, 40, 56, 0.1);
+            object-fit: cover;
+            height: 500px;
+            /* Fixed height for consistency */
+        }
+
+        @media (max-width: 1024px) {
+
+            /* Remove horizontal padding on container for mobile flush look */
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 40px 0;
+                gap: 40px;
+            }
+
+            /* Add padding back to text container */
+            .hero-text {
+                width: 100%;
+                align-items: center;
+                padding: 0 20px;
+                box-sizing: border-box;
+            }
+
+            .buttons {
+                justify-content: center;
+            }
+
+            .hero-img {
+                width: 100%;
+                justify-content: flex-end;
+            }
+
+            .hero-img img {
+                box-shadow: -10px 10px 0px rgba(39, 40, 56, 0.1);
+                border-radius: 24px 0 0 24px;
+                width: 95%;
+                /* Slight gap on left for mobile aesthetic */
+                height: auto;
+                min-height: 300px;
+            }
+        }
+
+        /* --- CATEGORY QUICK LINKS --- */
+        .category-scroll {
+            padding: 40px 50px;
+            overflow-x: auto;
+            white-space: nowrap;
+            background: white;
+            -ms-overflow-style: none;
+            /* IE and Edge */
+            scrollbar-width: none;
+            /* Firefox */
+        }
+
+        .category-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-track {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            /* Center if items fit, otherwise scroll */
+            min-width: max-content;
+        }
+
+        .cat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            padding: 10px;
+        }
+
+        .cat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .cat-icon-box {
+            width: 80px;
+            height: 80px;
+            background: #f0f4f8;
+            border-radius: 50%;
+            /* Circle */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .cat-item:hover .cat-icon-box {
+            background: var(--text-dark);
+        }
+
+        .cat-item:hover .cat-icon {
+            background-color: white;
+        }
+
+        .cat-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--text-dark);
+        }
+
+        .cat-name {
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        /* --- MAIN GRID SECTION --- */
+        .section-container {
+            padding: 80px 50px;
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 50px;
+            color: var(--text-dark);
+            text-align: center;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .sc-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .sc-rating {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 800;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .sc-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sc-title {
+            font-size: 22px;
+            font-weight: 800;
+            margin: 0 0 10px 0;
+        }
+
+        .sc-desc {
+            font-size: 14px;
+            opacity: 0.7;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .sc-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--highlight-red);
+            margin-bottom: 15px;
+        }
+
+        .btn-book {
+            width: 100%;
+            padding: 12px;
+            background: var(--text-dark);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn-book:hover {
+            opacity: 0.9;
+        }
+
+        @media (max-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-container {
+                padding: 40px 20px;
+            }
+        }
+
+        /* --- PRICING PLANS (Daily Helper Style) --- */
+        #plans {
+            background: #f8f9fb;
+            /* Lighter background for pricing */
+            border-radius: 40px;
+            margin: 20px;
+            font-family: "Inter", sans-serif;
+        }
+
+        .plans-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .plan-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 100%;
+            max-width: 320px;
+            box-sizing: border-box;
+            transition: transform 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        .plan-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .plan-card.popular {
+            border: 2px solid var(--accent-blue);
+            z-index: 10;
+        }
+
+        .plan-badge {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: white;
+        }
+
+        .badge-dark {
+            background: var(--text-dark);
+        }
+
+        .badge-blue {
+            background: var(--accent-blue);
+        }
+
+        .plan-title {
+            font-size: 26px;
+            font-weight: 800;
+            margin: 0 0 10px 0;
+            color: var(--text-dark);
+        }
+
+        .plan-features {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0 30px 0;
+            width: 100%;
+        }
+
+        .plan-features li {
+            color: #666;
+            font-size: 15px;
+            padding: 10px 0;
+            font-weight: 500;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-price-block {
+            margin-top: auto;
+            margin-bottom: 30px;
+        }
+
+        .price-main {
+            font-size: 40px;
+            font-weight: 900;
+            color: var(--text-dark);
+            line-height: 1;
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+        }
+
+        .price-main span {
+            font-size: 16px;
+            font-weight: 600;
+            color: #888;
+            margin-left: 4px;
+        }
+
+        .price-sub {
+            font-size: 14px;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .btn-select-plan {
+            background: var(--accent-blue);
+            color: white;
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            font-family: "Inter", sans-serif;
+        }
+
+        .btn-select-plan:hover {
+            opacity: 0.9;
+        }
+
+        /* --- HOW IT WORKS --- */
+        .how-it-works {
+            background: white;
+            padding: 80px 50px;
+            text-align: center;
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+
+        .step-item {
+            width: 250px;
+            position: relative;
+        }
+
+        .step-num {
+            font-size: 80px;
+            font-weight: 900;
+            color: rgba(0, 0, 0, 0.03);
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+
+        .step-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--accent-blue);
+            margin: 0 auto 20px;
+        }
+
+        .step-title {
+            font-weight: 800;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            padding: 80px 50px;
+            background: #2a2d32;
+            color: var(--text-light);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer-brand h2 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .footer-brand p {
+            opacity: 0.7;
+            margin-bottom: 30px;
+            max-width: 300px;
+            line-height: 1.5;
+            font-size: 15px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-icon {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.2s;
+            background-color: var(--text-light);
+        }
+
+        .social-icon:hover {
+            opacity: 0.6;
+            transform: scale(1.1);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 80px;
+            flex-wrap: wrap;
+        }
+
+        .footer-column h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 20px 0;
+            color: var(--text-light);
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            text-decoration: none;
+            color: var(--text-light);
+            opacity: 0.6;
+            transition: opacity 0.2s;
+            font-weight: 500;
+        }
+
+        .footer-column ul li a:hover {
+            opacity: 1;
+        }
+
+        @media (max-width: 900px) {
+            .footer {
+                flex-direction: column;
+                gap: 60px;
+            }
+
+            .footer-links {
+                gap: 40px;
+                justify-content: space-between;
+            }
+        }
+
+        /* --- MODAL --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            cursor: pointer;
+            font-size: 24px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">
+            <span class="icon-base icon-birdhouse nav-icon" id="logo"></span>
+            <a href="index.html">HOME–GRID</a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="daily-helper.html">DAILY HELPER</a></li>
+                <li><a href="groceries.html">GROCERIES</a></li>
+                <li><a href="services.html" class="active">SERVICES</a></li>
+                <li><a href="complete.html">COMPLETE</a></li>
+            </ul>
+        </nav>
+        <div class="nav-icons">
+            <span class="icon-base icon-cart nav-icon"></span>
+            <span class="icon-base icon-user nav-icon"></span>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero reveal">
+        <div class="hero-text">
+            <h1>EXPERT HELP, <br><span class="highlight-red">INSTANTLY.</span></h1>
+            <p>From leaky taps to sparking switches. Book trusted professionals for all your home repair needs.</p>
+
+            <!-- Replaced Search Bar with Buttons -->
+            <div class="buttons">
+                <button class="btn-primary"
+                    onclick="document.getElementById('service-list').scrollIntoView({behavior:'smooth'})">
+                    Explore Services
+                </button>
+                <button class="btn-outline"
+                    onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">
+                    Buy a Plan
+                </button>
+            </div>
+        </div>
+
+        <div class="hero-img">
+            <!-- New Image with fallback and eager loading -->
+            <img src="image.jpg" onerror="this.src='https://placehold.co/600x400?text=Cleaning+Team'" alt="Home Helper"
+                loading="eager">
+        </div>
+    </section>
+
+    <!-- CATEGORY QUICK LINKS -->
+    <div class="category-scroll reveal">
+        <div class="category-track">
+
+            <div class="cat-item" onclick="scrollToService('electrician')">
+                <div class="cat-icon-box">
+                    <span class="icon-base icon-plug cat-icon"></span>
+                </div>
+                <span class="cat-name">Electrician</span>
+            </div>
+
+            <div class="cat-item" onclick="scrollToService('plumber')">
+                <div class="cat-icon-box">
+                    <span class="icon-base icon-water cat-icon"></span>
+                </div>
+                <span class="cat-name">Plumber</span>
+            </div>
+
+            <div class="cat-item" onclick="scrollToService('cleaning')">
+                <div class="cat-icon-box">
+                    <span class="icon-base icon-broom cat-icon"></span>
+                </div>
+                <span class="cat-name">Cleaning</span>
+            </div>
+
+            <div class="cat-item" onclick="scrollToService('paint')">
+                <div class="cat-icon-box">
+                    <span class="icon-base icon-paint cat-icon"></span>
+                </div>
+                <span class="cat-name">Painting</span>
+            </div>
+
+            <div class="cat-item" onclick="scrollToService('pest')">
+                <div class="cat-icon-box">
+                    <span class="icon-base icon-bug cat-icon"></span>
+                </div>
+                <span class="cat-name">Pest Control</span>
+            </div>
+
+            <div class="cat-item" onclick="scrollToService('repair')">
+                <div class="cat-icon-box">
+                    <span class="icon-base icon-wrench cat-icon"></span>
+                </div>
+                <span class="cat-name">Repairs</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MAIN SERVICES GRID -->
+    <section class="section-container reveal" id="service-list">
+        <h2 class="section-title">Most Booked Services</h2>
+
+        <div class="services-grid">
+
+            <!-- Electrician -->
+            <div class="service-card" data-category="electrician">
+                <div class="sc-image"
+                    style="background-image: url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=600')">
+                    <div class="sc-rating"><span class="icon-base icon-star"
+                            style="background-color: #ffd700; width:12px; height:12px;"></span> 4.8 (2k+)</div>
+                </div>
+                <div class="sc-content">
+                    <h3 class="sc-title">Expert Electrician</h3>
+                    <p class="sc-desc">Switchboard repairs, fan installation, wiring checks, and fuse replacements.</p>
+                    <div class="sc-price">Starts at $15</div>
+                    <button class="btn-book" onclick="openModal('Electrician')">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Plumber -->
+            <div class="service-card" data-category="plumber">
+                <div class="sc-image"
+                    style="background-image: url('https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=600')">
+                    <div class="sc-rating"><span class="icon-base icon-star"
+                            style="background-color: #ffd700; width:12px; height:12px;"></span> 4.9 (1.5k+)</div>
+                </div>
+                <div class="sc-content">
+                    <h3 class="sc-title">Plumbing Pro</h3>
+                    <p class="sc-desc">Leak fixes, tap installation, drain cleaning, and water tank service.</p>
+                    <div class="sc-price">Starts at $18</div>
+                    <button class="btn-book" onclick="openModal('Plumber')">Book Now</button>
+                </div>
+            </div>
+
+            <!-- AC Repair -->
+            <div class="service-card" data-category="repair">
+                <div class="sc-image"
+                    style="background-image: url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=600')">
+                    <div class="sc-rating"><span class="icon-base icon-star"
+                            style="background-color: #ffd700; width:12px; height:12px;"></span> 4.7 (800+)</div>
+                </div>
+                <div class="sc-content">
+                    <h3 class="sc-title">AC Service & Repair</h3>
+                    <p class="sc-desc">Filter cleaning, gas refill, and general servicing for split/window ACs.</p>
+                    <div class="sc-price">Starts at $25</div>
+                    <button class="btn-book" onclick="openModal('AC Repair')">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Deep Cleaning -->
+            <div class="service-card" data-category="cleaning">
+                <div class="sc-image"
+                    style="background-image: url('https://images.unsplash.com/photo-1584622050111-993a426fbf0a?auto=format&fit=crop&w=600')">
+                    <div class="sc-rating"><span class="icon-base icon-star"
+                            style="background-color: #ffd700; width:12px; height:12px;"></span> 4.9 (5k+)</div>
+                </div>
+                <div class="sc-content">
+                    <h3 class="sc-title">Full Home Deep Clean</h3>
+                    <p class="sc-desc">Intensive cleaning for kitchen, bathroom, living room, and balcony.</p>
+                    <div class="sc-price">Starts at $40</div>
+                    <button class="btn-book" onclick="openModal('Deep Cleaning')">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Pest Control -->
+            <div class="service-card" data-category="pest">
+                <div class="sc-image"
+                    style="background-image: url('https://images.unsplash.com/photo-1587575494201-11fe74d90d38?auto=format&fit=crop&w=600')">
+                    <div class="sc-rating"><span class="icon-base icon-star"
+                            style="background-color: #ffd700; width:12px; height:12px;"></span> 4.6 (500+)</div>
+                </div>
+                <div class="sc-content">
+                    <h3 class="sc-title">Pest Control</h3>
+                    <p class="sc-desc">Cockroach, ant, and termite treatment using eco-friendly chemicals.</p>
+                    <div class="sc-price">Starts at $30</div>
+                    <button class="btn-book" onclick="openModal('Pest Control')">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Painting -->
+            <div class="service-card" data-category="paint">
+                <div class="sc-image"
+                    style="background-image: url('https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=600')">
+                    <div class="sc-rating"><span class="icon-base icon-star"
+                            style="background-color: #ffd700; width:12px; height:12px;"></span> 4.8 (300+)</div>
+                </div>
+                <div class="sc-content">
+                    <h3 class="sc-title">Wall Painting</h3>
+                    <p class="sc-desc">Professional wall painting, waterproofing, and texture designs.</p>
+                    <div class="sc-price">Custom Quote</div>
+                    <button class="btn-book" onclick="openModal('Painting')">Get Quote</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PRICING PLANS SECTION (Added as requested) -->
+    <section class="section-container reveal" id="plans">
+        <h2 class="section-title" style="text-align: center">Simple Pricing</h2>
+        <div class="plans-grid">
+            <!-- INDIVIDUAL PLAN -->
+            <div class="plan-card">
+                <div class="plan-badge badge-dark">Basic</div>
+                <h3 class="plan-title">Individual</h3>
+                <ul class="plan-features">
+                    <li>1 Helper per visit</li>
+                    <li>Weekly Cleaning</li>
+                    <li>Cancel Anytime</li>
+                </ul>
+                <div class="plan-price-block">
+                    <div class="price-main">$24<span>/yr</span></div>
+                    <div class="price-sub">Just $2.00/mo</div>
+                </div>
+                <button class="btn-select-plan">Select Plan</button>
+            </div>
+
+            <!-- FAMILY PLAN (POPULAR) -->
+            <div class="plan-card popular">
+                <div class="plan-badge badge-blue">Popular</div>
+                <h3 class="plan-title">Family</h3>
+                <ul class="plan-features">
+                    <li>3 Helpers per visit</li>
+                    <li>Daily Cleaning</li>
+                    <li>Groceries Included</li>
+                </ul>
+                <div class="plan-price-block">
+                    <div class="price-main">$60<span>/yr</span></div>
+                    <div class="price-sub">Just $5.00/mo</div>
+                </div>
+                <button class="btn-select-plan">Select Plan</button>
+            </div>
+
+            <!-- BUSINESS PLAN -->
+            <div class="plan-card">
+                <div class="plan-badge badge-dark">Pro</div>
+                <h3 class="plan-title">Business</h3>
+                <ul class="plan-features">
+                    <li>10+ Helpers Team</li>
+                    <li>24/7 Rotation</li>
+                    <li>Dedicated Manager</li>
+                </ul>
+                <div class="plan-price-block">
+                    <div class="price-main">$120<span>/yr</span></div>
+                    <div class="price-sub">Just $10.00/mo</div>
+                </div>
+                <button class="btn-select-plan">Select Plan</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-it-works reveal">
+        <h2 class="section-title">How It Works</h2>
+        <div class="steps-container">
+
+            <div class="step-item">
+                <div class="step-num">01</div>
+                <div class="step-content">
+                    <div class="step-icon icon-base icon-search" style="background-color: var(--accent-blue)"></div>
+                    <div class="step-title">Choose Service</div>
+                    <p>Select the service you need from our wide range of categories.</p>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <div class="step-num">02</div>
+                <div class="step-content">
+                    <div class="step-icon icon-base icon-cart" style="background-color: var(--accent-blue)"></div>
+                    <div class="step-title">Book a Slot</div>
+                    <p>Pick a convenient date and time. Our pros work around your schedule.</p>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <div class="step-num">03</div>
+                <div class="step-content">
+                    <div class="step-icon icon-base icon-wrench" style="background-color: var(--accent-blue)"></div>
+                    <div class="step-title">Problem Solved</div>
+                    <p>Our verified expert arrives, fixes the issue, and cleans up.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer reveal">
+        <div class="footer-brand">
+            <h2>HOME-GRID</h2>
+            <p>Your one-stop solution for every home service need. Quality assured.</p>
+            <div class="social-links">
+                <span class="icon-base icon-instagram social-icon"></span>
+                <span class="icon-base icon-linkedin social-icon"></span>
+                <span class="icon-base icon-twitter social-icon"></span>
+                <span class="icon-base icon-facebook social-icon"></span>
+            </div>
+        </div>
+
+        <div class="footer-links">
+            <div class="footer-column">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Electrician</a></li>
+                    <li><a href="#">Plumber</a></li>
+                    <li><a href="#">Carpentry</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Terms</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Safety</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOOKING MODAL -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 style="margin-top:0">Booking Details</h2>
+            <p id="modalServiceName" style="font-size: 18px; font-weight: bold; color: var(--accent-blue);"></p>
+            <p>Our verified professional will arrive at your location shortly.</p>
+            <div style="margin: 20px 0; border: 1px dashed #ccc; padding: 10px;">
+                <small>ESTIMATED ARRIVAL</small><br>
+                <strong>Today, 4:00 PM</strong>
+            </div>
+            <button class="btn-book" onclick="closeModal()">CONFIRM BOOKING</button>
+        </div>
+    </div>
+
+    <script>
+        // 1. Navbar Active State logic
+        const navLinks = document.querySelectorAll("nav ul li a");
+        navLinks.forEach((link) => {
+            link.addEventListener("click", function (e) {
+                navLinks.forEach((nav) => nav.classList.remove("active"));
+                this.classList.add("active");
+            });
+        });
+
+        // 2. Reveal Animation Logic
+        const revealElements = document.querySelectorAll(".reveal");
+        const revealObserver = new IntersectionObserver(
+            (entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("active");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.15 }
+        );
+        revealElements.forEach((el) => revealObserver.observe(el));
+
+        // 3. Smooth Scroll to Section
+        function scrollToService(category) {
+            const section = document.getElementById('service-list');
+            section.scrollIntoView({ behavior: 'smooth' });
+            // Optional: Highlight specific cards logic could go here
+        }
+
+        // 4. Modal Logic
+        const modal = document.getElementById('bookingModal');
+        const modalServiceName = document.getElementById('modalServiceName');
+
+        function openModal(serviceName) {
+            modalServiceName.textContent = serviceName;
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        // Close modal if clicking outside
+        window.onclick = function (event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+    rel="stylesheet" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Complete | Home-Grid</title>
+
+  <style>
+    /* --- CSS VARIABLES --- */
+    :root {
+      --text-dark: #272838;
+      --text-light: #afcbd5;
+      --highlight-red: #a41f13;
+      --accent-blue: #306ce9;
+      --bg-light: #f8f9fb;
+      --bg-main: #e8f2f6;
+    }
+
+    /* --- ICONS8 MASKING SETUP --- */
+    .icon-base {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      background-color: currentColor;
+      -webkit-mask-size: contain;
+      mask-size: contain;
+      -webkit-mask-position: center;
+      mask-position: center;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      vertical-align: middle;
+    }
+
+    .icon-birdhouse {
+      -webkit-mask-image: url(https://img.icons8.com/?size=100&id=OXVih02dFZ53&format=png&color=000000);
+      mask-image: url(https://img.icons8.com/?size=100&id=OXVih02dFZ53&format=png&color=000000);
+    }
+
+    .icon-cart {
+      -webkit-mask-image: url(https://img.icons8.com/?size=100&id=bsZaYrh2dJcU&format=png&color=000000);
+      mask-image: url(https://img.icons8.com/?size=100&id=bsZaYrh2dJcU&format=png&color=000000);
+    }
+
+    .icon-user {
+      -webkit-mask-image: url(https://img.icons8.com/ios/50/user-male-circle.png);
+      mask-image: url(https://img.icons8.com/ios/50/user-male-circle.png);
+    }
+
+    .icon-check {
+      -webkit-mask-image: url(https://img.icons8.com/ios-filled/50/checkmark.png);
+      mask-image: url(https://img.icons8.com/ios-filled/50/checkmark.png);
+    }
+
+    .icon-instagram {
+      -webkit-mask-image: url(https://img.icons8.com/ios/50/instagram-new.png);
+      mask-image: url(https://img.icons8.com/ios/50/instagram-new.png);
+    }
+
+    .icon-linkedin {
+      -webkit-mask-image: url(https://img.icons8.com/ios/50/linkedin.png);
+      mask-image: url(https://img.icons8.com/ios/50/linkedin.png);
+    }
+
+    .icon-twitter {
+      -webkit-mask-image: url(https://img.icons8.com/ios/50/twitter.png);
+      mask-image: url(https://img.icons8.com/ios/50/twitter.png);
+    }
+
+    .icon-facebook {
+      -webkit-mask-image: url(https://img.icons8.com/ios/50/facebook.png);
+      mask-image: url(https://img.icons8.com/ios/50/facebook.png);
+    }
+
+    /* --- CORE STYLES --- */
+    body {
+      margin: 0;
+      font-family: monospace;
+      background: var(--bg-main);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(60px);
+      will-change: opacity, transform;
+      transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .highlight-red {
+      color: var(--highlight-red);
+    }
+
+    /* --- NAVBAR --- */
+    .navbar {
+      display: flex;
+      letter-spacing: 4px;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background: var(--bg-main);
+      border-bottom: 1px solid rgba(42, 45, 50, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-family: "Inter", sans-serif;
+      font-size: 50px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #logo {
+      width: 45px;
+      height: 45px;
+      background-color: var(--text-dark);
+    }
+
+    .logo a {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 40px;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      font-size: x-large;
+      color: var(--text-dark);
+      position: relative;
+      display: inline-block;
+      transition: transform 0.3s ease-in-out;
+    }
+
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background-color: var(--text-dark);
+      transition: width 0.3s ease-in-out;
+    }
+
+    nav ul li a:hover {
+      transform: scale(1.1);
+    }
+
+    nav ul li a.active::after {
+      width: 100%;
+    }
+
+    .nav-icons {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-icon {
+      width: 24px;
+      height: 24px;
+      background-color: var(--text-dark);
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .nav-icon:hover {
+      opacity: 0.7;
+      transform: scale(1.1);
+    }
+
+    @media (max-width: 900px) {
+      .navbar {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+      }
+    }
+
+    /* --- SUCCESS SECTION --- */
+    .success-container {
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 50px;
+    }
+
+    .success-card {
+      background: white;
+      border-radius: 24px;
+      padding: 60px 50px;
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .success-icon-wrapper {
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg, var(--accent-blue), #42e695);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 30px;
+      animation: scaleIn 0.5s ease-out;
+    }
+
+    @keyframes scaleIn {
+      from {
+        transform: scale(0);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .success-icon {
+      width: 60px;
+      height: 60px;
+      background-color: white;
+    }
+
+    .success-card h1 {
+      font-size: 42px;
+      font-weight: 800;
+      margin: 0 0 15px 0;
+      color: var(--text-dark);
+    }
+
+    .success-card p {
+      font-size: 18px;
+      opacity: 0.7;
+      line-height: 1.6;
+      margin-bottom: 40px;
+    }
+
+    .order-details {
+      background: var(--bg-light);
+      border-radius: 16px;
+      padding: 30px;
+      margin: 30px 0;
+      text-align: left;
+    }
+
+    .order-details h3 {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0 0 20px 0;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .detail-label {
+      opacity: 0.6;
+      font-weight: 600;
+    }
+
+    .detail-value {
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .btn-primary {
+      padding: 14px 32px;
+      background: var(--text-dark);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+      font-family: monospace;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.95);
+    }
+
+    .btn-outline {
+      padding: 14px 32px;
+      background: transparent;
+      border: 2px solid var(--text-dark);
+      color: var(--text-dark);
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: monospace;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-outline:hover {
+      background: var(--text-dark);
+      color: white;
+    }
+
+    /* --- TRACKING SECTION --- */
+    .tracking-section {
+      padding: 80px 50px;
+      background: white;
+    }
+
+    .section-title {
+      font-size: 42px;
+      font-weight: 800;
+      margin-bottom: 50px;
+      color: var(--text-dark);
+      text-align: center;
+    }
+
+    .tracking-steps {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 30px;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .step-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 25px;
+      top: 60px;
+      width: 2px;
+      height: calc(100% + 20px);
+      background: var(--bg-light);
+    }
+
+    .step-icon-wrapper {
+      width: 50px;
+      height: 50px;
+      background: var(--accent-blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-icon-wrapper.completed {
+      background: #42e695;
+    }
+
+    .step-icon {
+      width: 24px;
+      height: 24px;
+      background-color: white;
+    }
+
+    .step-content h3 {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 0 8px 0;
+    }
+
+    .step-content p {
+      font-size: 16px;
+      opacity: 0.6;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* --- FOOTER --- */
+    .footer {
+      padding: 80px 50px;
+      background: #2a2d32;
+      color: var(--text-light);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .footer-brand h2 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 20px;
+      color: var(--text-light);
+    }
+
+    .footer-brand p {
+      opacity: 0.7;
+      margin-bottom: 30px;
+      max-width: 300px;
+      line-height: 1.5;
+      font-size: 15px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .social-icon {
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+      background-color: var(--text-light);
+    }
+
+    .social-icon:hover {
+      opacity: 0.6;
+      transform: scale(1.1);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 80px;
+      flex-wrap: wrap;
+    }
+
+    .footer-column h4 {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 20px 0;
+      color: var(--text-light);
+    }
+
+    .footer-column ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 12px;
+    }
+
+    .footer-column ul li a {
+      text-decoration: none;
+      color: var(--text-light);
+      opacity: 0.6;
+      transition: opacity 0.2s;
+      font-weight: 500;
+    }
+
+    .footer-column ul li a:hover {
+      opacity: 1;
+    }
+
+    @media (max-width: 900px) {
+      .footer {
+        flex-direction: column;
+        gap: 60px;
+      }
+
+      .footer-links {
+        gap: 40px;
+        justify-content: space-between;
+      }
+
+      .success-card {
+        padding: 40px 30px;
+      }
+
+      .tracking-section {
+        padding: 40px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">
+      <span class="icon-base icon-birdhouse nav-icon" id="logo"></span>
+      <a href="index.html">HOME–GRID</a>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="daily-helper.html">DAILY HELPER</a></li>
+        <li><a href="groceries.html">GROCERIES</a></li>
+        <li><a href="services.html">SERVICES</a></li>
+        <li><a href="complete.html" class="active">COMPLETE</a></li>
+      </ul>
+    </nav>
+    <div class="nav-icons">
+      <span class="icon-base icon-cart nav-icon" id="cart"></span>
+      <span class="icon-base icon-user nav-icon"></span>
+    </div>
+  </header>
+
+  <!-- SUCCESS SECTION -->
+  <section class="success-container reveal">
+    <div class="success-card">
+      <div class="success-icon-wrapper">
+        <span class="icon-base icon-check success-icon"></span>
+      </div>
+      <h1>Order Complete!</h1>
+      <p>Thank you for your order. We've received your request and will process it shortly.</p>
+
+      <div class="order-details">
+        <h3>Order Summary</h3>
+        <div class="detail-row">
+          <span class="detail-label">Order ID</span>
+          <span class="detail-value">#HG-2024-001234</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Total Amount</span>
+          <span class="detail-value">$89.99</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Payment Method</span>
+          <span class="detail-value">Credit Card</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Estimated Delivery</span>
+          <span class="detail-value">Today, 4:00 PM</span>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <a href="index.html" class="btn-primary">Back to Home</a>
+        <a href="groceries.html" class="btn-outline">Continue Shopping</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACKING SECTION -->
+  <section class="tracking-section reveal">
+    <h2 class="section-title">Track Your Order</h2>
+    <div class="tracking-steps">
+      <div class="step-item">
+        <div class="step-icon-wrapper completed">
+          <span class="icon-base icon-check step-icon"></span>
+        </div>
+        <div class="step-content">
+          <h3>Order Confirmed</h3>
+          <p>Your order has been confirmed and is being prepared.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-icon-wrapper completed">
+          <span class="icon-base icon-check step-icon"></span>
+        </div>
+        <div class="step-content">
+          <h3>Processing</h3>
+          <p>We're gathering your items and preparing for dispatch.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-icon-wrapper">
+          <span class="icon-base icon-check step-icon"></span>
+        </div>
+        <div class="step-content">
+          <h3>Out for Delivery</h3>
+          <p>Your order is on the way! Our delivery partner will arrive soon.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-icon-wrapper">
+          <span class="icon-base icon-check step-icon"></span>
+        </div>
+        <div class="step-content">
+          <h3>Delivered</h3>
+          <p>Your order will be delivered to your doorstep.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer reveal">
+    <div class="footer-brand">
+      <h2>HOME-GRID</h2>
+      <p>Your trusted partner for all home services. Quality guaranteed, satisfaction assured.</p>
+      <div class="social-links">
+        <span class="icon-base icon-instagram social-icon"></span>
+        <span class="icon-base icon-linkedin social-icon"></span>
+        <span class="icon-base icon-twitter social-icon"></span>
+        <span class="icon-base icon-facebook social-icon"></span>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <div class="footer-column">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html">Home Services</a></li>
+          <li><a href="daily-helper.html">Daily Helper</a></li>
+          <li><a href="groceries.html">Grocery Delivery</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Track Order</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar Active State
+    const navLinks = document.querySelectorAll("nav ul li a");
+    navLinks.forEach((link) => {
+      link.addEventListener("click", function (e) {
+        navLinks.forEach((nav) => nav.classList.remove("active"));
+        this.classList.add("active");
+      });
+    });
+
+    // Reveal Animation
+    const revealElements = document.querySelectorAll(".reveal");
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    revealElements.forEach((el) => revealObserver.observe(el));
+  </script>
+</body>
+
+</html>
+
